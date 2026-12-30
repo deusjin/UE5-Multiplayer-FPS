@@ -5,7 +5,7 @@
 <!-- COVER_VIDEO_BLOCK -->
 [![观看实机技术演示](Media/Cover.jpg)](https://deusjin.github.io/UE5-Multiplayer-FPS/)
 
-> **[点击在线观看实机演示视频（1080p 60fps · 含章节跳转）](https://deusjin.github.io/UE5-Multiplayer-FPS/)** · 无需登录与下载，直接浏览器播放。
+> **[在线观看实机演示视频（1080p 60fps · 含章节跳转）](https://deusjin.github.io/UE5-Multiplayer-FPS/)** · [查看/下载原片（Releases v1.0）](https://github.com/deusjin/UE5-Multiplayer-FPS/releases/tag/v1.0)
 
 ---
 
