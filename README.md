@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/1856e24e-6711-47d3-8996-6534bd48f08b
 
-> 1080p 60fps 高清原片见 [Releases v1.0](https://github.com/deusjin/UE5-Multiplayer-FPS/releases/tag/v1.0)。
+> 1080p 60fps 高清版本：[网页在线播放](https://deusjin.github.io/UE5-Multiplayer-FPS/) · [Releases 下载](https://github.com/deusjin/UE5-Multiplayer-FPS/releases/tag/v1.0)
 
 ---
 
