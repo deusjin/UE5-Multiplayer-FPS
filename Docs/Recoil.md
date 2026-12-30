@@ -1,6 +1,6 @@
 # 后坐力与手动压枪补偿系统
 
-本项目在课程原有射击流程之外，独立设计与实现了视角后坐力与手动压枪补偿系统，核心代码位于：
+本项目的视角后坐力与手动压枪补偿系统核心代码位于：
 
 - [`Source/FPS/Public/Recoil/RecoilComponent.h`](../Source/FPS/Public/Recoil/RecoilComponent.h)
 - [`Source/FPS/Private/Recoil/RecoilComponent.cpp`](../Source/FPS/Private/Recoil/RecoilComponent.cpp)

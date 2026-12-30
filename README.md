@@ -6,7 +6,7 @@
 
 https://github.com/user-attachments/assets/1856e24e-6711-47d3-8996-6534bd48f08b
 
-
+> 1080p 60fps 高清原片见 [Releases v1.0](https://github.com/deusjin/UE5-Multiplayer-FPS/releases/tag/v1.0)。
 
 ---
 
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/1856e24e-6711-47d3-8996-6534bd48f08b
 
 - **第一/第三人称分离表现**：独立 `Mesh1P` / `Mesh3P` 角色与武器骨骼、按 `FGameplayTag` 查表驱动动画资产与蒙太奇，第三人称通过 FABRIK 对齐左手握持点，并结合 Aim Offset、原地转身（TurnInPlace）与扫射混合空间。
 - **步枪与手枪差异化战斗**：步枪支持全自动连发（`FireTime = 0.10 s`，开镜 FOV 60°），手枪为半自动点射（`FireTime = 0.16 s`，开镜 FOV 75°）；支持开火、开镜瞄准、换弹、切枪与备弹拾取。
-- **视角后坐力与手动压枪补偿（独立扩展）**：基于连发序号的垂直/水平曲线、开镜按比例缩放、分帧平滑施加与停火延迟自动回正；支持根据玩家主动压枪输入按幅度抵消待恢复量。
+- **视角后坐力与手动压枪补偿**：基于连发序号的垂直/水平曲线、开镜按比例缩放、分帧平滑施加与停火延迟自动回正；支持根据玩家主动压枪输入按幅度抵消待恢复量。
 - **多人联机同步与预测校正**：客户端开火即时表现并预扣弹药，收到服务端确认后按未确认射击次数校正；切枪等待本地蒙太奇淡出与服务端武器复制双条件汇合后无缝续接持续开火输入。
 - **命中、受击与击杀统计反馈**：动态材质驱动准星缩放与瞄准玩家变红、第三人称受击蒙太奇、死亡 3 秒重生，以及服务端位掩码驱动的特殊击杀提示（First Blood、Headshot、瞬时连杀、连杀 Streak、复仇、领先状态变更）。
 
@@ -31,7 +31,7 @@ https://github.com/user-attachments/assets/1856e24e-6711-47d3-8996-6534bd48f08b
 
 ## 核心技术实现
 
-### 1. 后坐力与玩家手动压枪补偿（独立设计）
+### 1. 后坐力与玩家手动压枪补偿
 
 - **遇到的问题**：直接单帧叠加后坐力会产生镜头跳变；若组件自行 Tick，执行顺序与玩家鼠标输入不同步；玩家连发过程中主动向下压枪后，若停火仍按全额累计量自动回正，会出现准星向下“过冲”。
 - **处理方法**：关闭 `URecoilComponent` 自身 Tick，在 `AShooterPlayerController::UpdateRotation` 中统一按「保存原始鼠标输入 → `ConsumeRecoil` 按 `KickDuration` 分帧施加并累计待恢复量 → `ApplyRecoilCompensation` 用反向手动输入按幅值抵消待恢复量 → 满足 `RecoveryDelay` 后执行 `RecoverRecoil`」的顺序驱动；步枪与手枪各自绑定独立的垂直/水平 `UCurveFloat` 曲线及 `ADSMultiplier`。
@@ -103,5 +103,5 @@ UE5-Multiplayer-FPS/
 ## 学习参考与资源归属说明
 
 - **课程参考**：项目的基础多人 FPS 框架（角色控制、双视角动画、开火/换弹/切枪流程、弹药预测、生命值与特殊击杀统计）参考并学习自 Stephen Ulibarri（Druid Mechanics）的 *Unreal Engine 5 C++ Multiplayer First Person Shooter* 课程。
-- **个人扩展**：在此基础上独立设计并实现了视角后坐力与手动压枪补偿系统（`URecoilComponent`、`FRecoilSettings`、步枪/手枪四条连发后坐力曲线及 `ShooterPlayerController::UpdateRotation` 帧内有序驱动），并进行了本地双人联机实机测试与演示录制。
+- **扩展实现**：在课程框架基础上补充实现了视角后坐力与手动压枪补偿系统（`URecoilComponent`、`FRecoilSettings`、步枪/手枪四条连发后坐力曲线及 `ShooterPlayerController::UpdateRotation` 帧内有序驱动），并进行了本地双人联机实机测试与演示录制。
 - **演示视频中的美术与音效资源**：演示画面与音频中使用的角色、武器、特效、基础地图网格与音效资产来源于 Unreal Engine / 课程示例资源，归原版权方所有，未随本仓库重新分发。
