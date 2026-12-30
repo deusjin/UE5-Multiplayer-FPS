@@ -2,10 +2,11 @@
 
 基于 Unreal Engine 5.8 与 C++ 的个人多人联机第一人称射击（FPS）原型，聚焦客户端战斗状态同步、弹药预测校正、视角后坐力与手动压枪补偿、第一/第三人称动作表现以及击杀统计系统。
 
-<!-- COVER_VIDEO_BLOCK -->
-[![观看实机技术演示](Media/Cover.jpg)](https://deusjin.github.io/UE5-Multiplayer-FPS/)
 
-> **[在线观看实机演示视频（1080p 60fps · 含章节跳转）](https://deusjin.github.io/UE5-Multiplayer-FPS/)** · [查看/下载原片（Releases v1.0）](https://github.com/deusjin/UE5-Multiplayer-FPS/releases/tag/v1.0)
+
+https://github.com/user-attachments/assets/1856e24e-6711-47d3-8996-6534bd48f08b
+
+
 
 ---
 
